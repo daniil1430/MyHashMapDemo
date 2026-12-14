@@ -123,6 +123,81 @@ public class Main {
     }
 
     private static void runMyHashMultiMapMenu(Scanner scanner) {
+        MyHashMultiMap<String, String> multiMap = new MyHashMultiMap<>();
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\nMyHashMultiMap - МЕНЮ");
+            System.out.println("1. Добавить элемент (put)");
+            System.out.println("2. Найти элементы по строке (get)");
+            System.out.println("3. Удалить строку (removeKey)");
+            System.out.println("4. Показать весь MyHashMultiMap (toString)");
+            System.out.println("5. Вывод элементов через итератор");
+            System.out.println("0. Вернуться в меню");
+            System.out.print("Выберите пункт: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Введите строку: ");
+                    String key6 = scanner.nextLine();
+                    System.out.print("Введите значение: ");
+                    String value6 = scanner.nextLine();
+                    multiMap.put(key6, value6);
+                    System.out.println("Элемент добавлен: " + key6 + " -> " + value6);
+                    break;
+
+                case 2:
+                    System.out.print("Введите строку для поиска: ");
+                    String key7 = scanner.nextLine();
+                    List<String> result7 = multiMap.get(key7);
+                    if (result7 != null) {
+                        System.out.println("Найдены значения для '" + key7 + "': " + result7);
+                    } else {
+                        System.out.println("Строка '" + key7 + "' не найдена");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Введите строку для удаления: ");
+                    String key8 = scanner.nextLine();
+                    boolean removed8 = multiMap.removeKey(key8);
+                    if (removed8) {
+                        System.out.println("Строка '" + key8 + "' и все её значения удалены");
+                    } else {
+                        System.out.println("Строка '" + key8 + "' не найдена");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Содержимое MyHashMultiMap:");
+                    System.out.println(multiMap);
+                    break;
+
+                case 5:
+                    System.out.println("Вывод элементов MyHashMultiMap через итератор (for-each):");
+                    int count10 = 0;
+                    for (String key : multiMap) {
+                        System.out.println("  " + key + " -> " + multiMap.get(key));
+                        count10++;
+                    }
+                    if (count10 == 0) {
+                        System.out.println("MyHashMultiMap пуст");
+                    }
+                    System.out.println("Всего элементов: " + count10);
+                    break;
+
+                case 0:
+                    running = false;
+                    System.out.println("Возврат в меню");
+                    break;
+
+                default:
+                    System.out.println("Неверный пункт меню");
+            }
+        }
     }
 
     private static void runAutoTests() {
