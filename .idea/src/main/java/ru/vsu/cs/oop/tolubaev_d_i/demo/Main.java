@@ -131,8 +131,9 @@ public class Main {
             System.out.println("1. Добавить элемент (put)");
             System.out.println("2. Найти элементы по строке (get)");
             System.out.println("3. Удалить строку (removeKey)");
-            System.out.println("4. Показать весь MyHashMultiMap (toString)");
-            System.out.println("5. Вывод элементов через итератор");
+            System.out.println("4. Удалить значение (removeValue)");
+            System.out.println("5. Показать весь MyHashMultiMap (toString)");
+            System.out.println("6. Вывод элементов через итератор");
             System.out.println("0. Вернуться в меню");
             System.out.print("Выберите пункт: ");
 
@@ -172,11 +173,24 @@ public class Main {
                     break;
 
                 case 4:
+                    System.out.print("Введите строку (ключ): ");
+                    String keyRem = scanner.nextLine();
+                    System.out.print("Введите значение для удаления: ");
+                    String valRem = scanner.nextLine();
+                    boolean removedVal = multiMap.removeValue(keyRem, valRem);
+                    if (removedVal) {
+                        System.out.println("Значение '" + valRem + "' удалено у строки '" + keyRem + "'");
+                    } else {
+                        System.out.println("Не удалось удалить. Проверьте строку и значение.");
+                    }
+                    break;
+
+                case 5:
                     System.out.println("Содержимое MyHashMultiMap:");
                     System.out.println(multiMap);
                     break;
 
-                case 5:
+                case 6:
                     System.out.println("Вывод элементов MyHashMultiMap через итератор (for-each):");
                     int count10 = 0;
                     for (String key : multiMap) {
