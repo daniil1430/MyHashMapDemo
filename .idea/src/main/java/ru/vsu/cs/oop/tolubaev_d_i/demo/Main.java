@@ -215,5 +215,111 @@ public class Main {
     }
 
     private static void runAutoTests() {
+        System.out.println("\nАВТОТЕСТЫ");
+
+        int passed = 0;
+        int failed = 0;
+
+        System.out.println("\nТест1: MyHashMap - put и get");
+        MyHashMap<String, String> map1 = new MyHashMap<>();
+        map1.put("Вторник", "поесть");
+        map1.put("Среда", "учиться");
+        if ("поесть".equals(map1.get("Вторник")) && "учиться".equals(map1.get("Среда"))) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест2: MyHashMap - перезапись значения");
+        map1.put("Вторник", "убрать постель");
+        if ("убрать постель".equals(map1.get("Вторник"))) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест3: MyHashMap - remove");
+        boolean removed = map1.remove("Среда");
+        if (removed && map1.get("Среда") == null) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест4: MyHashMap - remove несуществующей строки");
+        boolean removed2 = map1.remove("Пятница");
+        if (!removed2) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест5: MyHashMap - итератор (for-each)");
+        MyHashMap<String, String> map2 = new MyHashMap<>();
+        map2.put("A", "1");
+        map2.put("B", "2");
+        map2.put("C", "3");
+        int count = 0;
+        for (String key : map2) {
+            count++;
+        }
+        if (count == 3) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест6: MyHashMultiMap - put и get");
+        MyHashMultiMap<String, String> multiMap1 = new MyHashMultiMap<>();
+        multiMap1.put("Вторник", "поесть");
+        multiMap1.put("Вторник", "убрать постель");
+        multiMap1.put("Вторник", "поспать");
+        List<String> values1 = multiMap1.get("Вторник");
+        if (values1 != null && values1.size() == 3) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест7: MyHashMultiMap - removeKey");
+        boolean removed3 = multiMap1.removeKey("Вторник");
+        if (removed3 && multiMap1.get("Вторник") == null) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("Тест8: MyHashMultiMap - итератор (for-each)");
+        MyHashMultiMap<String, String> multiMap2 = new MyHashMultiMap<>();
+        multiMap2.put("A", "1");
+        multiMap2.put("B", "2");
+        multiMap2.put("C", "3");
+        int count2 = 0;
+        for (String key : multiMap2) {
+            count2++;
+        }
+        if (count2 == 3) {
+            System.out.println("Пройден");
+            passed++;
+        } else {
+            System.out.println("Провален");
+            failed++;
+        }
+
+        System.out.println("\nРЕЗУЛЬТАТЫ: " + passed + " пройдено, " + failed + " провалено");
     }
 }
